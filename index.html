@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TakeCover Tabs</title>
+<style>
+body{margin:0;padding:8px;background:#FFFAF0;font:16px/1.5 Arial,sans-serif;color:#231A10}
+.tabs button{font:bold 16px Arial,sans-serif;padding:10px 18px;margin:0 8px 8px 0;border:2px solid #8B5A2B;background:#FFFAF0;color:#3B2A1A;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#8B5A2B;color:#fff}
+.tabs button:focus-visible{outline:3px solid #0057b8;outline-offset:2px}
+.panel{background:#FFFAF0;border:1px solid #C9B896;padding:16px}
+.panel h2{margin-top:0;color:#3B2A1A}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{border:1px solid #8B7A5E;padding:10px;text-align:left}
+th{background:#3B2A1A;color:#fff}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="tabs" role="tablist" aria-label="Home page sections">
+<button role="tab" aria-selected="true" data-panel="p1">Key Points</button>
+<button role="tab" aria-selected="false" data-panel="p2">Who Fought?</button>
+<button role="tab" aria-selected="false" data-panel="p3">Timeline</button>
+</div>
+
+<div class="panel" id="p1">
+<h2>Key Points</h2>
+<ul>
+<li>Britain declared war on Germany on 3 September 1939.</li>
+<li>The war ended in 1945.</li>
+<li>Britain, France, the Soviet Union, the USA, China and Japan were among the major powers involved.</li>
+</ul>
+</div>
+
+<div class="panel hidden" id="p2">
+<h2>Who fought in World War Two?</h2>
+<div class="scroll"><table>
+<thead><tr><th>Allies</th><th>Axis</th></tr></thead>
+<tbody>
+<tr><td>United Kingdom</td><td>Germany</td></tr>
+<tr><td>USA</td><td>Italy</td></tr>
+<tr><td>Soviet Union</td><td>Japan</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="panel hidden" id="p3">
+<h2>Timeline</h2>
+<div class="scroll"><table>
+<thead><tr><th>Date</th><th>Event</th><th>Place</th></tr></thead>
+<tbody>
+<tr><td>3 Sep 1939</td><td>Britain declares war on Germany</td><td>Britain</td></tr>
+<tr><td>May-Jun 1940</td><td>Dunkirk evacuation</td><td>France</td></tr>
+<tr><td>6 Jun 1944</td><td>D-Day landings</td><td>Normandy</td></tr>
+<tr><td>8 May 1945</td><td>VE Day</td><td>Europe</td></tr>
+</tbody></table></div>
+</div>
+
+<script>
+var tabs = document.querySelectorAll('[role="tab"]');
+tabs.forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    tabs.forEach(function (t) {
+      var selected = (t === tab);
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      document.getElementById(t.getAttribute('data-panel')).classList.toggle('hidden', !selected);
+    });
+  });
+});
+</script>
+</body>
+</html>
